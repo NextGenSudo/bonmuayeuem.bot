@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090f" />
+  <title>NextGen — NEXTGEN DIGITAL SANCTUARY</title>
+  <meta name="description" content="NEXTGEN DIGITAL SANCTUARY — Digital Creator, Developer, Automation & Audio Archive." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NextGen — NEXTGEN DIGITAL SANCTUARY" />
+  <meta property="og:description" content="Xây dựng các hệ thống tự động hóa, công cụ tùy biến hiệu năng cao và không gian âm nhạc cá nhân." />
+  <meta property="og:image" content="https://github.com/NextGenSudo/Image/raw/refs/heads/main/8efcde91a7c0b19e339ded046ff70c95.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NextGen — NEXTGEN DIGITAL SANCTUARY" />
+  <meta name="twitter:description" content="NEXTGEN DIGITAL SANCTUARY — Digital Creator, Developer, Automation & Audio Archive." />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2338bdf8' font-family='monospace' font-weight='700' font-size='26'%3ENG%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Toàn màn hình Background xoay vòng (không phủ đen/blur mạnh) -->
+  <div class="bg-stage" aria-hidden="true">
+    <div id="bg-layer-primary" class="bg-layer is-visible"></div>
+    <div id="bg-layer-secondary" class="bg-layer"></div>
+    <div class="bg-subtle-tint"></div>
+  </div>
+
+  <!-- Ký tự trang trí nền tiết chế -->
+  <div class="ambient-glyphs" aria-hidden="true">
+    <span class="glyph g-1">✦</span>
+    <span class="glyph g-2">⟡</span>
+    <span class="glyph g-3">⌬</span>
+    <span class="glyph g-4">◈</span>
+    <span class="glyph g-5">⊹</span>
+  </div>
+
+  <!-- SECTION 00 — INTRO / WELCOME -->
+  <div id="welcome-overlay" class="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-heading">
+    <div class="welcome-panel surface-card">
+      <div class="welcome-top-row">
+        <span class="mono tag-pill">✦ SECTION 00 // INTRO</span>
+        <button id="skip-welcome-btn" type="button" class="text-link mono" aria-label="Bỏ qua màn hình chào mừng">
+          SKIP ↗
+        </button>
+      </div>
+
+      <div class="welcome-avatar-wrap">
+        <div class="avatar-ring-glow"></div>
+        <img
+          id="welcome-avatar"
+          src=""
+          alt="NextGen avatar"
+          class="welcome-avatar"
+          decoding="async"
+        />
+        <span class="avatar-corner-glyph mono" aria-hidden="true">✦</span>
+      </div>
+
+      <p id="welcome-greeting" class="mono welcome-greeting">Good evening</p>
+      <h1 id="welcome-heading" class="welcome-title">NextGen</h1>
+      <p class="welcome-role mono">Digital Creator / Developer / Automation</p>
+      <p class="welcome-desc">
+        Chào mừng đến với không gian cá nhân tập trung vào tự động hóa, hệ thống số và lưu trữ âm thanh.
+      </p>
+
+      <button id="enter-sanctuary-btn" type="button" class="btn-primary">
+        <span>Enter Sanctuary</span>
+        <span class="mono" aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MENU ĐIỀU HƯỚNG GÓC TRÊN BÊN PHẢI -->
+  <header class="top-nav-bar">
+    <a href="#overview" class="brand-mark mono" aria-label="Về đầu trang NextGen">
+      <span class="brand-glyph" aria-hidden="true">⌬</span>
+      <span>NEXTGEN</span>
+    </a>
+
+    <div class="menu-controller">
+      <button
+        id="nav-menu-toggle"
+        type="button"
+        class="menu-pill-btn mono"
+        aria-expanded="false"
+        aria-controls="nav-drawer"
+      >
+        <span class="menu-dot" aria-hidden="true">◈</span>
+        <span>MENU</span>
+      </button>
+
+      <nav id="nav-drawer" class="nav-drawer surface-card" aria-label="Điều hướng chính" hidden>
+        <a href="#overview" class="drawer-link mono" data-nav-target="overview">
+          <span>01 // Overview</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="#about" class="drawer-link mono" data-nav-target="about">
+          <span>02 // About</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="#expertise" class="drawer-link mono" data-nav-target="expertise">
+          <span>03 // Expertise</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="#audio" class="drawer-link mono" data-nav-target="audio">
+          <span>04 // Audio</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="#connections" class="drawer-link mono" data-nav-target="connections">
+          <span>05 // Connections</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="sanctuary-content" class="sanctuary-main">
+    <!-- SECTION 01 — HERO / PROFILE -->
+    <section id="overview" class="section-block reveal-item" aria-labelledby="hero-name">
+      <article class="hero-card surface-card">
+        <div class="cover-box">
+          <img
+            id="hero-cover"
+            src=""
+            alt="Ảnh bìa trang trí của NextGen"
+            class="cover-image"
+            decoding="async"
+          />
+          <div class="cover-scrim"></div>
+          <div class="hero-clock-badge mono" title="Giờ địa phương Việt Nam (Asia/Ho_Chi_Minh)">
+            <span class="clock-glyph" aria-hidden="true">⌁</span>
+            <span id="ict-clock-hero">--:--:-- ICT</span>
+          </div>
+        </div>
+
+        <div class="hero-body">
+          <div class="hero-top-flex">
+            <div class="hero-avatar-frame">
+              <div class="avatar-orbit" aria-hidden="true"></div>
+              <img
+                id="hero-avatar"
+                src=""
+                alt="Ảnh đại diện NextGen"
+                class="hero-avatar"
+                decoding="async"
+              />
+              <span class="hero-avatar-badge mono" aria-hidden="true">⟡</span>
+            </div>
+
+            <div class="hero-action-group">
+              <button id="copy-url-btn" type="button" class="btn-secondary mono">
+                <span aria-hidden="true">⌘</span>
+                <span>Copy URL</span>
+              </button>
+              <button id="share-btn" type="button" class="btn-secondary mono">
+                <span aria-hidden="true">↗</span>
+                <span>Share</span>
+              </button>
+            </div>
+          </div>
+
+          <p id="hero-greeting" class="mono hero-greeting">Good evening</p>
+
+          <div class="name-row">
+            <h1 id="hero-name" class="hero-name">NextGen</h1>
+            <!-- Huy hiệu trang trí phong cách verified tick trắng trên nền xanh -->
+            <span
+              class="nextgen-verified-badge"
+              title="Huy hiệu trang trí NextGen Sanctuary"
+              aria-label="Huy hiệu xác minh trang trí NextGen"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="#18a0fb" />
+                <path d="M8.3 12.4L10.8 14.9L15.9 9.6" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </div>
+
+          <div class="handle-row">
+            <button id="copy-username-btn" type="button" class="username-chip mono" title="Sao chép @nextgen">
+              <span id="hero-username">@nextgen</span>
+              <span class="chip-action" aria-hidden="true">✦ COPY</span>
+            </button>
+            <span class="role-inline mono">Digital Creator / Developer / Automation</span>
+          </div>
+
+          <p id="hero-bio" class="hero-bio"></p>
+
+          <div class="discord-status-card" role="region" aria-label="Trạng thái Discord">
+            <div class="discord-left">
+              <span class="status-indicator-glyph mono" aria-hidden="true">◈</span>
+              <div>
+                <div class="mono discord-title">DISCORD // nextgen</div>
+                <div id="discord-activity-text" class="discord-sub"></div>
+              </div>
+            </div>
+            <span id="discord-state-pill" class="state-pill mono">Online / Available</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 02 — ABOUT / DOSSIER -->
+    <section id="about" class="section-block reveal-item" aria-labelledby="about-heading">
+      <div class="section-head">
+        <span class="section-kicker mono">01 // PROFILE DOSSIER</span>
+        <h2 id="about-heading" class="section-title">Giới thiệu &amp; Hồ sơ NextGen</h2>
+      </div>
+
+      <article class="dossier-card surface-card">
+        <p id="dossier-summary" class="dossier-lead"></p>
+
+        <dl id="dossier-meta-list" class="dossier-meta"></dl>
+      </article>
+    </section>
+
+    <!-- SECTION 03 — EXPERTISE / SYSTEMS -->
+    <section id="expertise" class="section-block reveal-item" aria-labelledby="expertise-heading">
+      <div class="section-head">
+        <span class="section-kicker mono">02 // EXPERTISE &amp; SYSTEMS</span>
+        <h2 id="expertise-heading" class="section-title">Năng lực &amp; Hệ thống trọng tâm</h2>
+      </div>
+
+      <div id="expertise-grid" class="expertise-grid"></div>
+    </section>
+
+    <!-- SECTION 04 — AUDIO ARCHIVE (EXPANDED PANEL ANCHOR + CONTROLS) -->
+    <section id="audio" class="section-block reveal-item" aria-labelledby="audio-heading">
+      <div class="section-head">
+        <span class="section-kicker mono">03 // SOUND SPACE</span>
+        <h2 id="audio-heading" class="section-title">AUDIO ARCHIVE // NEXTGEN</h2>
+      </div>
+
+      <div id="expanded-player-card" class="expanded-player surface-card">
+        <div class="expanded-header-bar">
+          <div>
+            <span class="mono section-kicker">EXPANDED PLAYER</span>
+            <h3 id="expanded-track-title" class="expanded-title">Đang tải thông tin track...</h3>
+            <p id="expanded-track-meta" class="mono expanded-meta">TRACK 01 / 05</p>
+          </div>
+          <span id="audio-status-badge" class="status-badge mono">PAUSED</span>
+        </div>
+
+        <div class="visualizer-frame">
+          <canvas id="audio-visualizer-canvas" width="640" height="56" aria-label="Hiển thị sóng âm thanh khi đang phát"></canvas>
+          <p id="visualizer-note" class="mono visualizer-note">Visualizer phản hồi khi audio thực sự phát</p>
+        </div>
+
+        <div id="audio-error-box" class="audio-error-box" role="alert" hidden>
+          <p id="audio-error-message" class="error-msg"></p>
+          <div class="error-actions">
+            <button id="audio-retry-btn" type="button" class="btn-secondary mono">Thử lại</button>
+            <button id="audio-skip-btn" type="button" class="btn-secondary mono">Track tiếp theo ↗</button>
+          </div>
+        </div>
+
+        <div class="seek-bar-wrap">
+          <span id="audio-current-time" class="mono time-readout">00:00</span>
+          <input
+            id="audio-seek-input"
+            type="range"
+            class="range-slider"
+            min="0"
+            max="1000"
+            value="0"
+            step="1"
+            aria-label="Thanh tiến trình bài nhạc"
+          />
+          <span id="audio-duration-time" class="mono time-readout">00:00</span>
+        </div>
+
+        <div class="transport-bar">
+          <div class="transport-buttons">
+            <button id="audio-prev-btn" type="button" class="icon-control-btn mono" aria-label="Bài trước">
+              <span>⏮</span>
+            </button>
+            <button id="audio-play-toggle-btn" type="button" class="play-control-btn mono" aria-label="Phát hoặc tạm dừng">
+              <span id="play-toggle-label">PLAY</span>
+            </button>
+            <button id="audio-next-btn" type="button" class="icon-control-btn mono" aria-label="Bài tiếp theo">
+              <span>⏭</span>
+            </button>
+          </div>
+
+          <div class="volume-box">
+            <label for="audio-volume-input" class="mono volume-label">VOL</label>
+            <input
+              id="audio-volume-input"
+              type="range"
+              class="range-slider volume-slider"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0.7"
+              aria-label="Điều chỉnh âm lượng"
+            />
+            <span id="audio-volume-percent" class="mono volume-percent">70%</span>
+          </div>
+        </div>
+
+        <ul id="audio-playlist-container" class="playlist-container" aria-label="Danh sách 5 track nhạc"></ul>
+      </div>
+    </section>
+
+    <!-- SECTION 05 — CONNECTIONS -->
+    <section id="connections" class="section-block reveal-item" aria-labelledby="connections-heading">
+      <div class="section-head">
+        <span class="section-kicker mono">04 // NETWORK</span>
+        <h2 id="connections-heading" class="section-title">Connections</h2>
+      </div>
+
+      <div id="connections-grid" class="connections-grid"></div>
+    </section>
+
+    <!-- SECTION 06 — FOOTER -->
+    <footer id="footer" class="site-footer reveal-item">
+      <div class="footer-inner surface-card">
+        <div class="footer-brand-block">
+          <p class="mono footer-copy">© 2026 NEXTGEN DIGITAL SANCTUARY.</p>
+          <p class="mono footer-tagline">CRAFTED WITH PRECISION.</p>
+        </div>
+        <div class="footer-telemetry mono">
+          <span id="ict-clock-footer">--:--:-- ICT</span>
+          <span class="telemetry-sep" aria-hidden="true">⟡</span>
+          <span id="footer-system-status">SANCTUARY READY</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MINI-PLAYER CỐ ĐỊNH Ở CẠNH DƯỚI -->
+  <aside id="mini-player-bar" class="mini-player-bar" aria-label="Mini audio player">
+    <div class="mini-player-inner surface-card">
+      <div class="mini-progress-line" aria-hidden="true">
+        <div id="mini-progress-fill" class="mini-progress-fill"></div>
+      </div>
+
+      <div class="mini-track-info">
+        <span class="mini-glyph mono" aria-hidden="true">♪</span>
+        <div class="mini-text-stack">
+          <span id="mini-track-title" class="mini-title">Chưa chọn track</span>
+          <span id="mini-track-index" class="mono mini-index">01 / 05</span>
+        </div>
+      </div>
+
+      <div class="mini-controls">
+        <button id="mini-prev-btn" type="button" class="mini-icon-btn mono" aria-label="Track trước">
+          <span aria-hidden="true">«</span>
+        </button>
+        <button id="mini-play-btn" type="button" class="mini-play-btn mono" aria-label="Phát hoặc tạm dừng">
+          <span id="mini-play-label">PLAY</span>
+        </button>
+        <button id="mini-next-btn" type="button" class="mini-icon-btn mono" aria-label="Track tiếp theo">
+          <span aria-hidden="true">»</span>
+        </button>
+        <button id="mini-expand-btn" type="button" class="mini-expand-btn mono" aria-label="Mở rộng trình phát nhạc">
+          <span>EXPAND ↗</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast phản hồi thao tác -->
+  <div id="toast-banner" class="toast-banner mono" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/background.js"></script>
+  <script src="assets/js/audio-player.js"></script>
+  <script src="assets/js/interactions.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+  </html>
+  
